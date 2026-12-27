@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#11151b">
+  <title>Shadow Quest — The Shattered Crown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Shadow Quest home"><span class="brand-mark">✦</span><span>SHADOW<span class="brand-gold"> QUEST</span></span></a>
+      <div class="chapter"><span class="live-dot"></span> THE SHATTERED CROWN <i>•</i> CHAPTER I</div>
+      <div class="top-actions"><span class="save-state"><span class="save-dot"></span> <span id="saveLabel">SAVED</span></span><button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button></div>
+    </header>
+
+    <section class="game-wrap" aria-label="Game">
+      <canvas id="game" width="960" height="600" aria-label="Shadow Quest game world"></canvas>
+      <div class="vignette"></div>
+      <div class="hud-top">
+        <div class="hero-card"><div class="portrait"><span>♟</span><b class="portrait-gem"></b></div><div class="hero-info"><div class="hero-name">THE WAYFARER <span id="levelLabel">LVL 1</span></div><div class="stat-row"><span class="heart">♥</span><div class="bar health"><i id="healthFill"></i></div><span id="healthText">100 / 100</span></div><div class="stat-row"><span class="xp-icon">✦</span><div class="bar experience"><i id="xpFill"></i></div><span id="xpText">0 / 40 XP</span></div></div></div>
+        <div class="location-card"><span class="location-icon">⌖</span><div><small>CURRENT REGION</small><strong id="regionLabel">ELDERWICK</strong></div></div>
+      </div>
+      <div class="quest-card"><div class="quest-icon">✧</div><div><small>YOUR JOURNEY</small><strong id="questTitle">A VILLAGE IN SHADOW</strong><p id="questText">Speak with the elder at the well.</p></div></div>
+      <div class="interaction-hint" id="interactionHint"><span class="keycap">E</span><span id="hintText">Talk</span></div>
+      <div class="toast" id="toast"></div>
+      <div class="dialogue hidden" id="dialogue"><div class="dialogue-name" id="dialogueName">ELDER MARA</div><p id="dialogueText"></p><div class="dialogue-foot">PRESS <b>E</b> TO CONTINUE <span>▸</span></div></div>
+      <div class="overlay hidden" id="modalOverlay"><div class="modal" id="modal"></div></div>
+      <div class="death-screen hidden" id="deathScreen"><div class="death-sigil">☠</div><div class="eyebrow">YOUR LIGHT FADES</div><h2>FALLEN, WAYFARER</h2><p>The shadows have claimed you.<br>Rise again and finish what you started.</p><button class="gold-button" id="restartBtn">✦ &nbsp; RISE AGAIN</button><small>Your journey will begin anew.</small></div>
+      <div class="mobile-controls" id="mobileControls"><div class="joystick" id="joystick"><div class="joy-ring"><div class="joy-knob" id="joyKnob"></div></div></div><div class="mobile-actions"><button id="mobileInteract" class="mobile-action interact-action"><span>↗</span><small>USE</small></button><button id="mobileAttack" class="mobile-action attack-action"><span>⚔</span><small>STRIKE</small></button></div></div>
+      <div class="screen-grain"></div>
+    </section>
+
+    <footer class="bottom-bar">
+      <div class="controls-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>MOVE</span><span class="divider"></span><span class="keycap wide">SPACE</span><span>ATTACK</span><span class="divider"></span><span class="keycap">E</span><span>INTERACT</span></div>
+      <div class="footer-actions"><button id="inventoryBtn" class="footer-btn"><span>▤</span> INVENTORY <b id="potionCount">0</b></button><button id="pauseBtn" class="footer-btn"><span>Ⅱ</span> PAUSE <kbd>ESC</kbd></button></div>
+    </footer>
+    <div class="below-note"><span>✦</span> A small adventure for the brave of heart <span class="note-right">AUTO-SAVES LOCALLY</span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
